@@ -116,9 +116,12 @@
         }
     }
 
-    function onError() {
-        setStatus("Verification failed. Please retry.", "#f85149");
-    }
+    function onError(errorCode) {
+    setStatus(
+        "Verification failed. Error code: " + errorCode,
+        "#f85149"
+    );
+}
 
     function onExpired() {
         setStatus("Verification expired. Please retry.", "#d29922");
