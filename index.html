@@ -96,27 +96,37 @@
         </footer>
     </main>
 
-    <script>
-        function setStatus(message, color) {
-            const status = document.getElementById("status");
-            status.textContent = message;
-            status.style.color = color;
-        }
+    <script src="./turnstile-bridge.js"></script>
 
-        function onSuccess(token) {
-            setStatus(
-                "Challenge completed. Server verification pending.",
-                "#3fb950"
-            );
-        }
+<script>
+    function setStatus(message, color) {
+        const status = document.getElementById("status");
+        status.textContent = message;
+        status.style.color = color;
+    }
 
-        function onError() {
-            setStatus("Verification failed. Please retry.", "#f85149");
-        }
+    function onSuccess(token) {
+        setStatus(
+            "Challenge completed. Server verification pending.",
+            "#3fb950"
+        );
 
-        function onExpired() {
-            setStatus("Verification expired. Please retry.", "#d29922");
+        if (window.BatteryCheckerTurnstileBridge) {
+            window.BatteryCheckerTurnstileBridge.success(token);
         }
-    </script>
+    }
+
+    function onError() {
+        setStatus("Verification failed. Please retry.", "#f85149");
+    }
+
+    function onExpired() {
+        setStatus("Verification expired. Please retry.", "#d29922");
+
+        if (window.BatteryCheckerTurnstileBridge) {
+            window.BatteryCheckerTurnstileBridge.expired();
+        }
+    }
+</script>
 </body>
 </html>
